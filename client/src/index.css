@@ -8,7 +8,7 @@
   --color-respawn-white: #F0F2F8;
   --color-respawn-light-grey: #9CA4AF;
   --color-respawn-black: #141318;
-  --color-respawn-dark-grey: #313035;
+  --color-respawn-dark-grey: #252529;
   --color-surface-grey: #48464C;
 
   --font-heading: "Bebas Neue", sans-serif;
@@ -29,12 +29,12 @@
   }
 
   h2 {
-    @apply text-3xl
+    @apply text-4xl
     font-heading
   }
 
   h3 {
-    @apply text-2xl
+    @apply text-3xl
     font-heading
   }
 
