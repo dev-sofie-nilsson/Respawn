@@ -6,7 +6,7 @@ function Navbar() {
       <h1 className="text-center text-2xl font-bold tracking-[0.3em]">RESPAWN</h1>
 
       <div className="mt-4 flex items-center gap-3">
-        <div className="flex flex-1 items-center gap-2 rounded-lg bg-card px-3 py-2">
+        <div className="flex flex-1 items-center gap-2 rounded-lg bg-respawn-dark-grey px-3 py-2">
           <Search size={18} />
           <input
             type="text"
