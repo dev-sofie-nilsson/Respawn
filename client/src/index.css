@@ -1,11 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0e0e10;
-  --color-card: #1a1a1d;
-  --color-accent: #d9b8c4;
+  --color-respawn-dusty: #8C7179;
+  --color-respawn-pink: #DEBEC7;
+  --color-respawn-dark-pink: #38242B;
+  --color-respawn-white: #F0F2F8;
+  --color-respawn-light-grey: #9CA4AF;
+  --color-respawn-black: #141318;
+  --color-respawn-dark-grey: #252529;
+  --color-surface-grey: #48464C;
+
+  --font-heading: "Bebas Neue", sans-serif;
+  --font-sans: "Inter", sans-serif;
 }
 
-body {
-  margin: 0;
+@layer base {
+  body {
+    @apply
+    bg-respawn-black
+    text-respawn-white
+    font-sans
+  }
+
+  h1 {
+    @apply text-5xl
+    font-heading
+  }
+
+  h2 {
+    @apply text-4xl
+    font-heading
+  }
+
+  h3 {
+    @apply text-3xl
+    font-heading
+  }
+
+  h4 {
+  @apply text-lg
+  }
+
+  p {
+    @apply text-base
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+#root {
+  min-height: 100vh;
 }
