@@ -1,0 +1,9 @@
+export interface NewProduct {
+    productName: string;
+    description: string;
+    imageURL: string;
+    collection: string;
+    sku: string;
+    price: number;
+    publishDate: string;
+}
