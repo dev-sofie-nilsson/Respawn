@@ -24,7 +24,7 @@ function FooterSection({ title, links, startOpen = false, className = '' }: Foot
       </button>
 
       <ul
-        className={`mt-3 flex-col gap-2 text-sm text-respawn-light-grey md:flex ${
+        className={`mt-3 flex-col gap-2 text-sm text-respawn-light-grey md:flex md:whitespace-nowrap ${
           open ? 'flex' : 'hidden'
         }`}
       >

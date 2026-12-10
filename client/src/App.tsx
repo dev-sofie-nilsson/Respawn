@@ -2,9 +2,9 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/common/Navbar'
 import HeroSection from './components/common/HeroSection'
 import HomePage from './pages/HomePage'
-import Products from './pages/admin/Products'
 import Benefits from './components/common/Benefits'
 import Footer from './components/common/Footer'
+import Products from './pages/admin/Products'
 
 function App() {
   return (
@@ -15,13 +15,13 @@ function App() {
           <Route
             path="/"
             element={
-              <>
+              <div className="mx-auto max-w-7xl">
                 <Navbar />
                 <HeroSection />
                 <HomePage />
                 <Benefits />
                 <Footer />
-              </>
+              </div>
             }
           />
 
