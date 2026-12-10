@@ -1,4 +1,10 @@
+import { useState } from "react";
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+
 function NewProductForm() {
+    const [publishDate, setPublishDate] = useState<Date | null>(null);
+
     return (
         <main>
             <h2 className="px-10 pt-10 pb-5">Lägg till ny produkt</h2>
@@ -8,41 +14,79 @@ function NewProductForm() {
                     <div className="bg-respawn-dark-grey rounded-xl flex flex-col gap-3 p-5 shadow-lg">
                         <div className="flex flex-col gap-2">
                             <label htmlFor="productName">Produktnamn</label>
-                            <input type="text" id="productName" className="bg-respawn-black h-10 rounded-xl"></input>
+                            <input
+                                type="text"
+                                id="productName"
+                                name="productName"
+                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="description">Beskrivning</label>
-                            <input type="textarea" className="bg-respawn-black h-30 rounded-xl"></input>
+                            <textarea
+                                id="description"
+                                name="description"
+                                className="bg-respawn-black field-sizing-content resize-none min-h-25 p-3 rounded-xl"></textarea>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="image">Bild-URL</label>
-                            <input type="file" className="bg-respawn-black h-10 rounded-xl hover:cursor-pointer"></input>
+                            <input
+                                type="text"
+                                id="image"
+                                name="image"
+                                placeholder="Ange bildens sökväg..."
+                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="collection">Kollektion</label>
-                            <input type="text" className="bg-respawn-black h-10 rounded-xl"></input>
+                            <input
+                                type="text"
+                                id="collection"
+                                name="collection"
+                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="sku">SKU</label>
-                            <input type="text" className="bg-respawn-black h-10 rounded-xl"></input>
+                            <div className="flex flex-col gap-1">
+                                <input
+                                    type="text"
+                                    id="sku"
+                                    name="sku"
+                                    placeholder="ABC123"
+                                    className="bg-respawn-black h-10 p-3 rounded-xl"></input>
+                            </div>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="price">Pris</label>
-                            <input type="number" className="bg-respawn-black h-10 rounded-xl"></input>
+                            <input
+                                type="number"
+                                id="price"
+                                name="price"
+                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
                         </div>
 
                         <div className="flex flex-col gap-3">
                             <label htmlFor="publishDate">Publiceringsdatum</label>
-                            <input type="date" className="bg-respawn-black h-10 rounded-xl hover:cursor-pointer"></input>
+                            <DatePicker
+                                id="publishDate"
+                                name="publishDate"
+                                selected={publishDate}
+                                onChange={(date: Date | null) => setPublishDate(date)}
+                                dateFormat="yyyy/MM/dd"
+                                placeholderText="åååå/mm/dd"
+                                wrapperClassName="w-full"
+                                className="bg-respawn-black h-10 w-full rounded-xl pl-3 pr-10 cursor-pointer"
+                            />
                         </div>
                     </div>
 
-                    <button type="submit" className="bg-respawn-pink text-respawn-dark-pink font-semibold rounded-xl p-3 my-5 shadow-xl">+ Lägg till produkt</button>
+                    <button
+                        type="submit"
+                        className="bg-respawn-pink text-respawn-dark-pink font-semibold rounded-xl p-3 my-5 shadow-xl">+ Lägg till produkt</button>
                 </form>
             </div>
         </main>
