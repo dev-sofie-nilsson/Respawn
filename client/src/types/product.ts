@@ -7,3 +7,11 @@ export interface NewProduct {
     price: number;
     publishDate: string;
 }
+
+export type Product = {
+    id: number;
+    name: string;
+    slug: string;
+    price: number;
+    image: string;
+}
