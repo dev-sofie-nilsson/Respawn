@@ -5,21 +5,21 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 function NewProductForm() {
-    const [publishDate, setPublishDate] = useState<Date | null>(null);
+    const [publish_date, setPublishDate] = useState<Date | null>(null);
 
-    function handleSubmit(event: FormEvent <HTMLFormElement>) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
 
         const product: NewProduct = {
-            productName: String(formData.get("productName")),
-            description: String(formData.get("description")),
-            imageURL: String(formData.get("imageURL")),
-            collection: String(formData.get("collection")),
-            sku: String(formData.get("sku")),
+            name: String(formData.get("name") ?? ""),
+            description: String(formData.get("description") ?? ""),
+            imageURL: String(formData.get("imageURL") ?? ""),
+            collection_id: Number(formData.get("collection_id")),
+            sku: String(formData.get("sku") ?? ""),
             price: Number(formData.get("price")),
-            publishDate: String(formData.get("publishDate")).replaceAll("/", "-"),
+            publish_date: String(formData.get("publish_date") ?? "").replaceAll("/", "-"),
         };
 
         console.log(product);
@@ -36,11 +36,11 @@ function NewProductForm() {
                 <form onSubmit={handleSubmit}>
                     <div className="bg-respawn-dark-grey rounded-xl flex flex-col gap-3 p-5 shadow-lg">
                         <div className="flex flex-col gap-2">
-                            <label htmlFor="productName">Produktnamn</label>
+                            <label htmlFor="name">Produktnamn</label>
                             <input
                                 type="text"
-                                id="productName"
-                                name="productName"
+                                id="name"
+                                name="name"
                                 required
                                 className="bg-respawn-black h-10 p-3 rounded-xl"></input>
                         </div>
@@ -66,13 +66,18 @@ function NewProductForm() {
                         </div>
 
                         <div className="flex flex-col gap-3">
-                            <label htmlFor="collection">Kollektion</label>
-                            <input
-                                type="text"
-                                id="collection"
-                                name="collection"
+                            <label htmlFor="collection_id">Kollektion</label>
+                            <select
+                                id="collection_id"
+                                name="collection_id"
+                                defaultValue=""
                                 required
-                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
+                                className="bg-respawn-black h-12 p-3 rounded-xl cursor-pointer">
+
+                                <option value="" disabled></option>
+                                <option value="1">Nocturne</option>
+                                <option value="2">Vice City Exclusive</option>
+                            </select>
                         </div>
 
                         <div className="flex flex-col gap-3">
@@ -99,12 +104,12 @@ function NewProductForm() {
                         </div>
 
                         <div className="flex flex-col gap-3">
-                            <label htmlFor="publishDate">Publiceringsdatum</label>
+                            <label htmlFor="publish_date">Publiceringsdatum</label>
                             <DatePicker
-                                id="publishDate"
-                                name="publishDate"
+                                id="publish_date"
+                                name="publish_date"
                                 required
-                                selected={publishDate}
+                                selected={publish_date}
                                 onChange={(date: Date | null) => setPublishDate(date)}
                                 dateFormat="yyyy/MM/dd"
                                 placeholderText="åååå/mm/dd"
