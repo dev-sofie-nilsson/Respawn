@@ -1,16 +1,44 @@
-import { useState } from "react";
-import type { FormEvent } from "react";
-import type { NewProduct } from "../../types/product";
+import { useState, useEffect, type SubmitEvent } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
+import type { Collection } from "../../types/collection";
+import type { NewProduct } from "../../types/product";
 
 function NewProductForm() {
-    const [publish_date, setPublishDate] = useState<Date | null>(null);
+    const [publishDate, setPublishDate] = useState<Date | null>(null);
+    const [collections, setCollections] = useState<Collection[]>([]);
+    const [successMessage, setSuccessMessage] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    useEffect(() => {
+        async function fetchCollections() {
+            try {
+                const response = await fetch(
+                    "http://localhost:3000/api/collections"
+                );
+                if (!response.ok) {
+                    throw new Error("Det gick inte att hämta kollektionerna.");
+                }
+
+                const data: Collection[] = await response.json();
+
+                setCollections(data);
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        fetchCollections();
+    }, []);
+
+    async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        const formData = new FormData(event.currentTarget);
+        setSuccessMessage("");
+        setErrorMessage("");
+
+        const form = event.currentTarget;
+        const formData = new FormData(form);
 
         const product: NewProduct = {
             name: String(formData.get("name") ?? ""),
@@ -22,10 +50,32 @@ function NewProductForm() {
             publish_date: String(formData.get("publish_date") ?? "").replaceAll("/", "-"),
         };
 
-        console.log(product);
+        try {
+            const response = await fetch("http://localhost:3000/api/products", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(product)
+            });
 
-        event.currentTarget.reset();
-        setPublishDate(null);
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.message);
+            }
+
+            setSuccessMessage("Produkten har sparats!");
+
+            form.reset();
+            setPublishDate(null);
+
+        } catch (error) {
+            setErrorMessage(
+                error instanceof Error
+                    ? error.message
+                    : "Något gick fel."
+            );
+        }
     }
 
     return (
@@ -34,7 +84,7 @@ function NewProductForm() {
 
             <div className="mx-10 w-2/3">
                 <form onSubmit={handleSubmit}>
-                    <div className="bg-respawn-dark-grey rounded-xl flex flex-col gap-3 p-5 shadow-lg">
+                    <div className="bg-respawn-dark-grey rounded-xl flex flex-col gap-5 p-5 shadow-lg">
                         <div className="flex flex-col gap-2">
                             <label htmlFor="name">Produktnamn</label>
                             <input
@@ -42,19 +92,19 @@ function NewProductForm() {
                                 id="name"
                                 name="name"
                                 required
-                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
+                                className="bg-respawn-black h-10 p-3 rounded-xl" />
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="description">Beskrivning</label>
                             <textarea
                                 id="description"
                                 name="description"
                                 required
-                                className="bg-respawn-black field-sizing-content resize-none min-h-25 p-3 rounded-xl"></textarea>
+                                className="bg-respawn-black field-sizing-content resize-none min-h-25 p-3 rounded-xl" />
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="imageURL">Bild-URL</label>
                             <input
                                 type="text"
@@ -62,10 +112,10 @@ function NewProductForm() {
                                 name="imageURL"
                                 required
                                 placeholder="Ange bildens sökväg..."
-                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
+                                className="bg-respawn-black h-10 p-3 rounded-xl" />
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="collection_id">Kollektion</label>
                             <select
                                 id="collection_id"
@@ -75,42 +125,42 @@ function NewProductForm() {
                                 className="bg-respawn-black h-12 p-3 rounded-xl cursor-pointer">
 
                                 <option value="" disabled></option>
-                                <option value="1">Nocturne</option>
-                                <option value="2">Vice City Exclusive</option>
+
+                                {collections.map((collection) => (
+                                    <option key={collection.id} value={collection.id}>{collection.name}</option>
+                                ))}
                             </select>
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="sku">SKU</label>
-                            <div className="flex flex-col gap-1">
-                                <input
-                                    type="text"
-                                    id="sku"
-                                    name="sku"
-                                    placeholder="ABC123"
-                                    required pattern="[A-Z]{3}[0-9]{3}"
-                                    className="bg-respawn-black h-10 p-3 rounded-xl"></input>
-                            </div>
+                            <input
+                                type="text"
+                                id="sku"
+                                name="sku"
+                                placeholder="ABC123"
+                                required pattern="[A-Z]{3}[0-9]{3}"
+                                className="bg-respawn-black h-10 p-3 rounded-xl" />
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="price">Pris</label>
                             <input
                                 type="number"
                                 id="price"
                                 name="price"
                                 required min={1} step={1}
-                                className="bg-respawn-black h-10 p-3 rounded-xl"></input>
+                                className="bg-respawn-black h-10 p-3 rounded-xl" />
                         </div>
 
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-2">
                             <label htmlFor="publish_date">Publiceringsdatum</label>
                             <DatePicker
                                 id="publish_date"
                                 name="publish_date"
                                 required
-                                selected={publish_date}
-                                onChange={(date: Date | null) => setPublishDate(date)}
+                                selected={publishDate}
+                                onChange={setPublishDate}
                                 dateFormat="yyyy/MM/dd"
                                 placeholderText="åååå/mm/dd"
                                 wrapperClassName="w-full"
@@ -118,6 +168,14 @@ function NewProductForm() {
                             />
                         </div>
                     </div>
+
+                    {successMessage && (
+                        <p className="text-green-400 pt-3">{successMessage}</p>
+                    )}
+
+                    {errorMessage && (
+                        <p className="text-red-400 pt-3">{errorMessage}</p>
+                    )}
 
                     <button
                         type="submit"
