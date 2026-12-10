@@ -1,0 +1,77 @@
+import { Router } from "express";
+import db from "../db";
+
+const router = Router();
+
+router.get("/", (req, res) => {
+    const products = db.prepare(`
+        SELECT products.*, collections.name AS collection_name
+        FROM products
+        JOIN collections ON products.collection_id = collections.id
+        ORDER BY products.id DESC 
+        `).all();
+
+    res.json(products);
+});
+
+router.post("/", (req, res) => {
+    try {
+        const {
+            name,
+            description,
+            imageURL,
+            collection_id,
+            sku,
+            price,
+            publish_date
+        } = req.body;
+
+        const slug = name
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+
+        const result = db.prepare(`
+                INSERT INTO products (
+                name, slug, description, imageURL,
+                collection_id, sku, price, publish_date
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `).run(
+            name,
+            slug,
+            description,
+            imageURL,
+            collection_id,
+            sku,
+            price,
+            publish_date
+        );
+
+        res.status(201).json({
+            id: Number(result.lastInsertRowid),
+            slug
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        if (
+            error instanceof Error &&
+            error.message.includes("UNIQUE constraint failed")
+        ) {
+            return res.status(409).json({
+                message: "Produktens namn och SKU måste vara unika."
+            });
+        }
+
+        res.status(500).json({
+            message: "Produkten kunde inte skapas."
+        });
+    }
+});
+
+export default router;

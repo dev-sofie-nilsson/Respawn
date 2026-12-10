@@ -1,11 +1,11 @@
 export interface NewProduct {
-    productName: string;
+    name: string;
     description: string;
     imageURL: string;
-    collection: string;
+    collection_id: number;
     sku: string;
     price: number;
-    publishDate: string;
+    publish_date: string;
 }
 
 export type Product = {
