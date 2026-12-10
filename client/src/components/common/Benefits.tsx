@@ -25,15 +25,18 @@ const benefits = [
 
 function Benefits() {
   return (
-    <section className="px-4 py-8">
+    <section className="px-4 py-8 md:px-8">
       <p className="mx-auto mb-6 w-fit rounded-full bg-respawn-dark-grey px-4 py-2 text-xs tracking-widest">
         FÖRDELAR MED RESPAWN
       </p>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2 lg:grid-cols-4">
         {benefits.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="flex gap-4 rounded-xl bg-respawn-dark-grey p-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-respawn-black">
+          <div
+            key={title}
+            className="flex gap-4 rounded-xl bg-respawn-dark-grey p-4 lg:flex-col lg:items-center lg:text-center"
+          >
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-respawn-black lg:rounded-full">
               <Icon size={22} className="text-respawn-pink" />
             </div>
             <div>

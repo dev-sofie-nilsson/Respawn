@@ -10,9 +10,11 @@ const products: Product[] = [
 
 function HomePage() {
   return (
-    <section className="px-4">
-      <h2 className="mb-4 uppercase">Våra bästsäljare</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="px-4 py-8 md:px-8">
+      <h2 className="mb-4 uppercase lg:mb-8 lg:text-5xl lg:text-respawn-pink">
+        Våra bästsäljare
+      </h2>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
         {products.map((p) => (
           <ProductCard key={p.id} {...p} />
         ))}
