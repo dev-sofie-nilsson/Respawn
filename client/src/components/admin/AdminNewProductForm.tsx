@@ -1,10 +1,12 @@
 import { useState, useEffect, type SubmitEvent } from "react";
 import DatePicker from "react-datepicker";
+import { useNavigate } from "react-router-dom";
 import "react-datepicker/dist/react-datepicker.css";
 import type { Collection } from "../../types/collection";
 import type { NewProduct } from "../../types/product";
 
 function NewProductForm() {
+    const navigate = useNavigate();
     const [publishDate, setPublishDate] = useState<Date | null>(null);
     const [collections, setCollections] = useState<Collection[]>([]);
     const [successMessage, setSuccessMessage] = useState("");
@@ -64,10 +66,10 @@ function NewProductForm() {
                 throw new Error(data.message);
             }
 
-            setSuccessMessage("Produkten har sparats!");
-
-            form.reset();
-            setPublishDate(null);
+            setSuccessMessage("Produkten har sparats! Du omdirigeras...");
+            setTimeout(() => {
+                navigate("/admin/products");
+            }, 1500);
 
         } catch (error) {
             setErrorMessage(
