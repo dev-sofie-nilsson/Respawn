@@ -1,5 +1,6 @@
 import AdminHeader from '../../components/admin/AdminHeader'
 import AdminSidebar from '../../components/admin/AdminSidebar'
+import AdminProducts from '../../components/admin/AdminProducts'
 
 function Products() {
     return (
@@ -8,9 +9,9 @@ function Products() {
             <div className="flex flex-1">
                 <AdminSidebar />
 
-                <main className="flex-1">
-                    <h2 className="p-10">Produkter</h2>
-                </main>
+                <div className="flex-1">
+                    <AdminProducts />
+                </div>
             </div>
         </div>
     )
