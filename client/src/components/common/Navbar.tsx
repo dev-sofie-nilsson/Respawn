@@ -40,7 +40,7 @@ function Navbar() {
         </div>
       </div>
 
-      <nav className="mt-4 flex flex-col gap-3 text-xs font-semibold tracking-widest md:flex-row md:items-center md:justify-center md:gap-8 lg:mt-6 lg:justify-start lg:border-t lg:border-white/10 lg:pt-4 lg:text-sm">
+      <nav className="text-respawn-pink mt-4 flex flex-col gap-3 text-xs font-semibold tracking-widest md:flex-row md:items-center md:justify-center md:gap-8 lg:mt-6 lg:border-t lg:border-white/10 lg:pt-4 lg:text-sm">
         <a href="#">NYHETER</a>
         <a href="#">BÄSTSÄLJARE</a>
         <a href="#">KOLLEKTIONER</a>
