@@ -16,3 +16,16 @@ export type Product = {
     image: string;
     sku: string;
 }
+
+export type ProductDetail = {
+    id: number;
+    name: string;
+    slug: string;
+    description: string;
+    imageURL: string;
+    collection_id: number;
+    collection_name: string;
+    sku: string;
+    price: number;
+    publish_date: string;
+}
