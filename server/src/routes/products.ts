@@ -3,15 +3,19 @@ import db from "../db";
 
 const router = Router();
 
-router.get("/", (req, res) => {
-    const products = db.prepare(`
+router.get("/:slug", (req, res) => {
+    const product = db.prepare(`
         SELECT products.*, collections.name AS collection_name
         FROM products
         JOIN collections ON products.collection_id = collections.id
-        ORDER BY products.id DESC 
-        `).all();
+        WHERE products.slug = ?
+    `).get(req.params.slug);
 
-    res.json(products);
+    if (!product) {
+        return res.status(404).json({ message: "Produkten hittades inte." });
+    }
+
+    res.json(product);
 });
 
 router.post("/", (req, res) => {
