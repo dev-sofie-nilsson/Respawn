@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Navbar from './components/common/Navbar'
 import HeroSection from './components/common/HeroSection'
 import HomePage from './pages/HomePage'
+import ProductDetailPage from './pages/ProductDetailPage'
 import Benefits from './components/common/Benefits'
 import Footer from './components/common/Footer'
 import Products from './pages/admin/Products'
@@ -21,6 +22,17 @@ function App() {
                 <Navbar />
                 <HeroSection />
                 <HomePage />
+                <Benefits />
+                <Footer />
+              </div>
+            }
+          />
+          <Route
+            path="/products/:slug"
+            element={
+              <div className="mx-auto max-w-7xl">
+                <Navbar />
+                <ProductDetailPage />
                 <Benefits />
                 <Footer />
               </div>
