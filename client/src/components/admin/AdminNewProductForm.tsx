@@ -164,6 +164,7 @@ function NewProductForm() {
                                 selected={publishDate}
                                 onChange={setPublishDate}
                                 dateFormat="yyyy/MM/dd"
+                                autoComplete="off"
                                 placeholderText="åååå/mm/dd"
                                 wrapperClassName="w-full"
                                 className="bg-respawn-black h-10 w-full rounded-xl pl-3 pr-10 cursor-pointer"
