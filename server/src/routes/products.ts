@@ -3,6 +3,17 @@ import db from "../db";
 
 const router = Router();
 
+router.get("/", (req, res) => {
+    const products = db.prepare(`
+        SELECT products.*, collections.name AS collection_name
+        FROM products
+        JOIN collections ON products.collection_id = collections.id
+        ORDER BY products.id DESC 
+        `).all();
+
+    res.json(products);
+});
+
 router.get("/:slug", (req, res) => {
     const product = db.prepare(`
         SELECT products.*, collections.name AS collection_name
