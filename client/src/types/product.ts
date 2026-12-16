@@ -14,4 +14,5 @@ export type Product = {
     slug: string;
     price: number;
     image: string;
+    sku: string;
 }

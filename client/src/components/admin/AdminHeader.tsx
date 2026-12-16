@@ -1,8 +1,17 @@
 function AdminHeader() {
     return (
-        <header className="flex justify-between p-10 shadow-lg">
-            <h1>Administration</h1>
-            <h2>Logga</h2>
+        <header className="flex items-center shadow-lg">
+            <div className="w-1/6 min-w-45 shrink-0 flex justify-center">
+                <img
+                    src="/respawn-logo.svg"
+                    alt="Logo"
+                    className="block w-full max-w-50 h-auto p-5"
+                />
+            </div>
+
+            <h1 className="flex-1 min-w-0 text-left m-5 py-5">
+                Administration
+            </h1>
         </header>
     )
 }

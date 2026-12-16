@@ -74,4 +74,21 @@ router.post("/", (req, res) => {
     }
 });
 
+router.delete("/:id", (req, res) => {
+    const { id } = req.params;
+
+    const result = db.prepare(`
+        DELETE FROM products 
+        WHERE id = ? 
+        `).run(id);
+
+        if (result.changes === 0) {
+            return res.status(404).json({
+                message: "Produkten hittades inte."
+            });
+        }
+
+        res.sendStatus(204);
+});
+
 export default router;
