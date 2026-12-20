@@ -3,6 +3,7 @@ import Navbar from './components/common/Navbar'
 import HeroSection from './components/common/HeroSection'
 import HomePage from './pages/HomePage'
 import ProductDetailPage from './pages/ProductDetailPage'
+import BasketPage from './pages/BasketPage'
 import Benefits from './components/common/Benefits'
 import Footer from './components/common/Footer'
 import Products from './pages/admin/Products'
@@ -33,6 +34,17 @@ function App() {
               <div className="mx-auto max-w-7xl">
                 <Navbar />
                 <ProductDetailPage />
+                <Benefits />
+                <Footer />
+              </div>
+            }
+          />
+          <Route
+            path="/basket"
+            element={
+              <div className="mx-auto max-w-7xl">
+                <Navbar />
+                <BasketPage />
                 <Benefits />
                 <Footer />
               </div>
