@@ -29,10 +29,12 @@ function Navbar() {
             size={22}
             className="lg:box-content lg:rounded-lg lg:bg-respawn-dark-grey lg:p-2"
           />
+          <Link to="/basket">
           <ShoppingBag
             size={22}
             className="lg:box-content lg:rounded-lg lg:bg-respawn-dark-grey lg:p-2"
           />
+          </Link>
           <User
             size={22}
             className="md:box-content md:rounded-full md:bg-respawn-pink md:p-2 md:text-respawn-black lg:rounded-lg lg:bg-respawn-dark-grey lg:text-respawn-white"

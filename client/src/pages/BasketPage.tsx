@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import BasketProductCard from "../components/products/BasketProductCard"
+import BasketProductCard from "../components/basket/BasketProductCard"
+import BasketOverview from "../components/basket/BasketOverview";
 
 function BasketPage() {
     return (
@@ -13,10 +14,11 @@ function BasketPage() {
                 TILLBAKA TILL STARTSIDAN
             </Link>
 
-            <section className="mt-4 flex flex-col items-center">
-                <h2 className="mb-4">Din varukorg</h2>
+            <section className="mt-6 flex flex-col items-center">
+                <h2 className="mb-6">Din varukorg</h2>
 
-                <BasketProductCard />
+                    <BasketProductCard />
+                    <BasketOverview />
             </section>
         </main>
     )
